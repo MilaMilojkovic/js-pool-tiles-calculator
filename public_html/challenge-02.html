@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Challenge 02</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <style>
+            input{
+                width: 200px;
+                height: 30px;
+                border:1px solid #000;
+                margin-bottom: 10px;
+            }
+
+            
+            button{
+                display: inline-block;
+                padding: 10px 20px;
+                cursor:pointer;
+            }
+        </style>
+
+    </head>
+    <body>
+
+        <div class="container">
+	    <p>Tiles parameters:</p>
+            <label>Tiles width (in cm):</label>
+            <br>
+            <input type="number" name="tiles-width" value="" id="tiles-width">
+            <br>
+            <label>Tiles height (in centimeters):</label>
+            <br>
+            <input type="text" name="tiles-height" value="" id="tiles-height"><br>
+            
+            <p>POOL</p>        
+
+            <label>Pool width (in meters):</label>
+            <br>
+            <input type="number" name="pool-width" value="" id="pool-width">
+            <br>
+            <label>Pool height (in meters):</label>
+            <br>
+            <input type="text" name="pool-height" value="" id="pool-height"><br>
+            <label>Pool depth (in meters):</label>
+            <br>
+            <input type="text" name="pool-depth" value="" id="pool-depth"><br>
+
+            <p>For your job you need:  <span id="quantity"></span> tiles</p>
+            <button onclick="calculateNumberOfTiles();">Calculate tiles number!</button>
+
+        </div>
+
+
+        <script type="text/javascript">
+            // In your back-yard you have a swimming pool! Its dimensions you get from inputs (in meters)
+            // You want to tile your pool, so you should cover its bottom and 4 of its sides.
+            // Tiles are sold individually and, because you are on a budget, you have to know exactly how many you'll need for the job to get done.
+            // But, there is a slight problem! You don't know the tile dimesions in advance! But what you do know is that tiles are measured in centimeters (100cm = 1m).
+            // Your task is to write a program that tells you how many tiles will be needed. This program shoul receive the following inputs:
+            // - pool dimensions (width, height and depth) (in meters!)
+            // - tile dimesions (width and height) (in centimeters!)
+            // create a function called calculateNumberOfTiles() and call it on button click
+            
+            
+            
+            function calculateNumberOfTiles(){
+                let tilesWidth = getValue('tiles-width')/100; //  in meters
+                let tilesHeight = getValue('tiles-height')/100; // in meters
+                
+                let poolWidth = getValue('pool-width');
+                let poolHeight = getValue('pool-height');
+                let poolDepth = getValue('pool-depth');
+                
+                
+                let surfaceTiles = surfaceQuadrilateral(tilesWidth, tilesHeight);
+                
+                let poolSurface = surfaceQuadrilateral(poolWidth, poolHeight) + 2*surfaceQuadrilateral(poolHeight, poolDepth) + 2*(poolWidth, poolDepth);
+            
+                let tilesNumber = poolSurface / surfaceTiles;
+                
+                document.getElementById('quantity').innerText = tilesNumber;
+    }
+    
+            function getValue(id){
+                return document.getElementById(id).value;
+            }
+            
+            function surfaceQuadrilateral(width , height){
+                return width * height;
+            }
+            
+        </script>
+    </body>
+</html>
